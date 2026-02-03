@@ -1,0 +1,28 @@
+# Python virtual env
+.venv/
+venv/
+
+# Build artifacts
+dist/
+build/
+*.spec
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE
+.idea/
+
+# Logs
+logs/
+*.log
+
+# macOS
+.DS_Store
+
+# Submission metadata
+cloud_submisson.json
+docker_submission.json

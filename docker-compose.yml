@@ -1,0 +1,23 @@
+version: "3"
+services:
+  postgres:
+    image: theshultz/kaplat-calculator-postgres-instance:latest
+    ports:
+      - "5432:5432"
+
+  mongo:
+    image: theshultz/kaplat-calculator-mongo-instance:latest
+    ports:
+      - "27017:27017"
+
+  app:
+    image: guyisr234/kaplat_server:1.2
+    restart: on-failure
+    ports:
+      - "4785:8496"
+    environment:
+      POSTGRES_URL: postgresql+psycopg2://postgres:docker@postgres:5432/operations
+      MONGO_URL: mongodb://mongo:27017
+    depends_on:
+      - postgres
+      - mongo
